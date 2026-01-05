@@ -1,0 +1,587 @@
+/* 详情页面基础样式 */
+.detail-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+/* 返回按钮样式 */
+.back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  margin-bottom: 1.5rem;
+  background: none;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1rem;
+  color: #333;
+  transition: all 0.3s;
+}
+
+.back-button:hover {
+  border-color: #007bff;
+  color: #007bff;
+}
+
+/* 加载和错误状态样式 */
+.loading,
+.error {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+  font-size: 1.2rem;
+  color: #666;
+}
+
+/* 商品主体信息样式 */
+.product-main {
+  display: flex;
+  gap: 2rem;
+  background: white;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin-bottom: 2rem;
+}
+
+/* 商品图片区域样式 */
+.product-images {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.main-image {
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.main-image img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+
+.main-image:hover img {
+  transform: scale(1.05);
+}
+
+.thumbnail-images {
+  display: flex;
+  gap: 0.8rem;
+  margin-top: 1rem;
+}
+
+.thumbnail {
+  width: 80px;
+  height: 80px;
+  overflow: hidden;
+  border-radius: 4px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all 0.3s;
+}
+
+.thumbnail:hover,
+.thumbnail.selected {
+  border-color: #007bff;
+}
+
+.thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 商品信息区域样式 */
+.product-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.product-rating {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.rating {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #ff6b6b;
+}
+
+.review-count {
+  color: #666;
+  font-size: 0.95rem;
+}
+
+.product-name {
+  font-size: 1.8rem;
+  color: #333;
+  margin: 0 0 1.5rem 0;
+  line-height: 1.3;
+}
+
+.product-price-container {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid #eee;
+}
+
+.product-price {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #e74c3c;
+}
+
+.original-price {
+  font-size: 1.2rem;
+  color: #999;
+  text-decoration: line-through;
+}
+
+.discount {
+  background-color: #e74c3c;
+  color: white;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.9rem;
+}
+
+/* 选项组样式 */
+.option-group {
+  margin-bottom: 1.5rem;
+}
+
+.option-group label {
+  display: block;
+  margin-bottom: 0.75rem;
+  font-weight: 500;
+  color: #333;
+}
+
+.color-options,
+.size-options {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.color-option,
+.size-option {
+  padding: 0.5rem 1rem;
+  border: 1px solid #ddd;
+  background-color: white;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: all 0.3s;
+}
+
+.color-option:hover,
+.size-option:hover {
+  border-color: #007bff;
+  color: #007bff;
+}
+
+.color-option.selected,
+.size-option.selected {
+  background-color: #007bff;
+  color: white;
+  border-color: #007bff;
+}
+
+/* 数量选择器样式 */
+.quantity-selector {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.quantity-btn {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid #ddd;
+  background-color: white;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: all 0.3s;
+}
+
+.quantity-btn:hover:not(:disabled) {
+  border-color: #007bff;
+  color: #007bff;
+}
+
+.quantity-btn:disabled {
+  background-color: #f5f5f5;
+  color: #ccc;
+  cursor: not-allowed;
+}
+
+.quantity-input {
+  width: 60px;
+  height: 32px;
+  text-align: center;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+.quantity-input:focus {
+  outline: none;
+  border-color: #007bff;
+}
+
+.stock-info {
+  color: #666;
+  font-size: 0.9rem;
+}
+
+/* 操作按钮样式 */
+.action-buttons {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.add-to-cart,
+.buy-now {
+  flex: 1;
+  padding: 0.9rem;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.add-to-cart {
+  background-color: #fff;
+  color: #007bff;
+  border: 1px solid #007bff;
+}
+
+.add-to-cart:hover {
+  background-color: #007bff;
+  color: white;
+}
+
+.buy-now {
+  background-color: #e74c3c;
+  color: white;
+}
+
+.buy-now:hover {
+  background-color: #c0392b;
+}
+
+/* 服务保障样式 */
+.services {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.service-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.service-icon {
+  font-size: 1.2rem;
+}
+
+/* 详情标签页样式 */
+.detail-tabs {
+  margin-bottom: 2rem;
+}
+
+.detail-tabs .tabs-container {
+  display: flex;
+  gap: 1rem;
+  background-color: white;
+  padding: 0.5rem;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.detail-tabs .tab-button {
+  padding: 0.8rem 1.5rem;
+  border: none;
+  background-color: transparent;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1rem;
+  color: #666;
+  transition: all 0.3s;
+}
+
+.detail-tabs .tab-button:hover {
+  color: #007bff;
+}
+
+.detail-tabs .tab-button.active {
+  background-color: #007bff;
+  color: white;
+}
+
+/* 详情内容样式 */
+.detail-content {
+  background: white;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin-bottom: 2rem;
+}
+
+.product-description h3 {
+  font-size: 1.5rem;
+  color: #333;
+  margin: 0 0 1.5rem 0;
+}
+
+.product-description h4 {
+  font-size: 1.2rem;
+  color: #333;
+  margin: 2rem 0 1rem 0;
+}
+
+.product-description p {
+  color: #666;
+  line-height: 1.6;
+  margin: 0 0 1.5rem 0;
+  font-size: 1rem;
+}
+
+.feature-list {
+  padding-left: 1.5rem;
+  margin: 0 0 2rem 0;
+}
+
+.feature-list li {
+  color: #666;
+  line-height: 1.8;
+  margin-bottom: 0.5rem;
+}
+
+.detail-images {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.detail-images img {
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+
+/* 规格参数样式 */
+.specifications {
+  margin-top: 2rem;
+}
+
+.spec-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.spec-table tr {
+  border-bottom: 1px solid #eee;
+}
+
+.spec-table tr:last-child {
+  border-bottom: none;
+}
+
+.spec-key {
+  width: 30%;
+  padding: 1rem 0;
+  font-weight: 500;
+  color: #333;
+}
+
+.spec-value {
+  padding: 1rem 0;
+  color: #666;
+}
+
+/* 媒体查询 - 平板设备 */
+@media (max-width: 992px) {
+  .product-main {
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 1.5rem;
+  }
+  
+  .product-images {
+    align-items: center;
+  }
+  
+  .main-image {
+    max-width: 100%;
+  }
+  
+  .product-name {
+    font-size: 1.6rem;
+  }
+  
+  .product-price {
+    font-size: 1.8rem;
+  }
+  
+  .action-buttons {
+    flex-direction: column;
+  }
+}
+
+/* 媒体查询 - 移动设备 */
+@media (max-width: 768px) {
+  .detail-container {
+    padding: 1rem;
+  }
+  
+  .product-main {
+    padding: 1.2rem;
+  }
+  
+  .thumbnail-images {
+    display: none;
+  }
+  
+  .product-name {
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+  }
+  
+  .product-price-container {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+  }
+  
+  .product-price {
+    font-size: 1.6rem;
+  }
+  
+  .original-price {
+    font-size: 1rem;
+  }
+  
+  .option-group {
+    margin-bottom: 1.2rem;
+  }
+  
+  .color-options,
+  .size-options {
+    gap: 0.5rem;
+  }
+  
+  .color-option,
+  .size-option {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.9rem;
+  }
+  
+  .action-buttons {
+    margin-bottom: 1.5rem;
+  }
+  
+  .services {
+    gap: 1rem;
+  }
+  
+  .service-item {
+    font-size: 0.85rem;
+  }
+  
+  .detail-tabs .tabs-container {
+    overflow-x: auto;
+    padding: 0.3rem 0.3rem 0.3rem 0.3rem;
+  }
+  
+  .detail-tabs .tab-button {
+    padding: 0.6rem 1rem;
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+  
+  .detail-content {
+    padding: 1.2rem;
+  }
+  
+  .product-description h3 {
+    font-size: 1.3rem;
+  }
+  
+  .product-description h4 {
+    font-size: 1.1rem;
+  }
+  
+  .spec-key {
+    width: 40%;
+    font-size: 0.95rem;
+  }
+  
+  .spec-value {
+    font-size: 0.95rem;
+  }
+}
+
+/* 媒体查询 - 小型移动设备 */
+@media (max-width: 480px) {
+  .back-button {
+    margin-bottom: 1rem;
+    padding: 0.4rem 0.8rem;
+    font-size: 0.9rem;
+  }
+  
+  .product-name {
+    font-size: 1.3rem;
+  }
+  
+  .product-price {
+    font-size: 1.5rem;
+  }
+  
+  .add-to-cart,
+  .buy-now {
+    padding: 0.8rem;
+    font-size: 0.95rem;
+  }
+  
+  .services {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .product-description p,
+  .feature-list li {
+    font-size: 0.95rem;
+  }
+}

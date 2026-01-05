@@ -1,0 +1,414 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #f5f5f5;
+}
+
+.layout-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* 导航栏样式 - 桌面版 */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.2rem 2.5rem;
+  background-color: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar-brand a {
+  text-decoration: none;
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #333;
+  transition: color 0.3s;
+}
+
+.navbar-brand a:hover {
+  color: #007bff;
+}
+
+/* 桌面版导航样式 */
+.navbar-desktop {
+  display: flex;
+  gap: 2.5rem;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: #666;
+  font-size: 1.1rem;
+  font-weight: 500;
+  padding: 0.5rem 0;
+  position: relative;
+  transition: color 0.3s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: #007bff;
+}
+
+.nav-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: #007bff;
+}
+
+/* 移动端汉堡菜单 */
+.hamburger-menu {
+  display: none;
+}
+
+.menu-button {
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  color: #333;
+  cursor: pointer;
+  padding: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.3s;
+}
+
+.menu-button:hover {
+  color: #007bff;
+}
+
+.menu-icon {
+  display: block;
+  width: 24px;
+  height: 24px;
+  line-height: 1;
+}
+
+/* 移动端菜单容器 - 覆盖整个屏幕 */
+.mobile-menu-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 移动端菜单覆盖层 */
+.mobile-menu-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  animation: fadeIn 0.3s ease;
+}
+
+/* 移动端菜单 */
+.mobile-menu {
+  background-color: white;
+  width: 80%;
+  max-width: 320px;
+  height: 100%;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.15);
+  animation: slideIn 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 2010;
+}
+
+/* 移动端菜单头部 */
+.mobile-menu-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.mobile-menu-header h2 {
+  margin: 0;
+  font-size: 1.4rem;
+  color: #333;
+}
+
+.close-button {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: #666;
+  cursor: pointer;
+  padding: 0.3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.3s;
+}
+
+.close-button:hover {
+  color: #333;
+}
+
+/* 移动端导航样式 */
+.mobile-nav {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 0;
+  flex: 1;
+}
+
+.mobile-nav-link {
+  text-decoration: none;
+  color: #333;
+  font-size: 1.1rem;
+  font-weight: 500;
+  padding: 1rem 1.5rem;
+  transition: all 0.3s;
+  border-bottom: 1px solid #f5f5f5;
+}
+
+.mobile-nav-link:hover,
+.mobile-nav-link.active {
+  color: #007bff;
+  background-color: #f8f9fa;
+  padding-left: 1.8rem;
+}
+
+/* 主要内容区域 */
+.main-content {
+  flex: 1;
+  padding: 2rem 1.5rem;
+}
+
+/* PC端布局 - 包含侧边栏 */
+.desktop-layout {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  gap: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* 侧边栏样式 */
+.sidebar {
+  background-color: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  height: fit-content;
+  position: sticky;
+  top: 100px;
+}
+
+.sidebar-section {
+  margin-bottom: 2rem;
+}
+
+.sidebar-section:last-child {
+  margin-bottom: 0;
+}
+
+.sidebar-section h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+.sidebar-links {
+  list-style: none;
+}
+
+.sidebar-link {
+  display: block;
+  text-decoration: none;
+  color: #666;
+  font-size: 1rem;
+  padding: 0.8rem 1rem;
+  margin-bottom: 0.3rem;
+  border-radius: 8px;
+  transition: all 0.3s;
+}
+
+.sidebar-link:hover {
+  background-color: #f8f9fa;
+  color: #007bff;
+}
+
+.sidebar-link.active {
+  background-color: #e3f2fd;
+  color: #007bff;
+  font-weight: 500;
+}
+
+.sidebar-featured {
+  background-color: #f8f9fa;
+  padding: 1.2rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  color: #666;
+  line-height: 1.5;
+}
+
+/* 内容包装器 */
+.content-wrapper {
+  background-color: white;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  min-height: 100%;
+}
+
+/* 移动端布局 */
+.mobile-layout {
+  max-width: 100%;
+}
+
+/* 页脚样式 */
+.footer {
+  background-color: #333;
+  color: #fff;
+  text-align: center;
+  padding: 2rem;
+  width: 100%;
+  margin-top: auto;
+}
+
+.footer-content p {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* 动画效果 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* 响应式设计 - 平板设备 (768px - 1024px) */
+@media (max-width: 1024px) {
+  .navbar {
+    padding: 1rem 1.5rem;
+  }
+  
+  .navbar-brand a {
+    font-size: 1.6rem;
+  }
+  
+  .navbar-desktop {
+    gap: 2rem;
+  }
+  
+  .nav-link {
+    font-size: 1rem;
+  }
+  
+  .desktop-layout {
+    grid-template-columns: 200px 1fr;
+    gap: 1.5rem;
+  }
+  
+  .sidebar {
+    padding: 1.2rem;
+    top: 80px;
+  }
+  
+  .content-wrapper {
+    padding: 1.5rem;
+  }
+}
+
+/* 响应式设计 - 移动设备 (768px以下) */
+@media (max-width: 768px) {
+  /* 隐藏桌面导航 */
+  .navbar-desktop {
+    display: none;
+  }
+  
+  /* 显示汉堡菜单 */
+  .hamburger-menu {
+    display: block;
+  }
+  
+  .navbar {
+    padding: 0.8rem 1.2rem;
+  }
+  
+  .navbar-brand a {
+    font-size: 1.4rem;
+  }
+  
+  .main-content {
+    padding: 1.2rem 1rem;
+  }
+  
+  .footer {
+    padding: 1.5rem;
+  }
+  
+  .mobile-menu {
+    width: 90%;
+    max-width: 300px;
+  }
+}
+
+/* 小屏幕移动设备优化 (375px以下) */
+@media (max-width: 375px) {
+  .navbar {
+    padding: 0.6rem 1rem;
+  }
+  
+  .navbar-brand a {
+    font-size: 1.2rem;
+  }
+  
+  .main-content {
+    padding: 1rem 0.8rem;
+  }
+  
+  .content-wrapper {
+    padding: 1rem;
+  }
+}

@@ -1,0 +1,445 @@
+.App {
+  text-align: center;
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+h1 {
+  margin-bottom: 20px;
+  color: #646cff;
+}
+
+.controls {
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.mode-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.folding-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.folding-control label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  color: #e0e0e0;
+}
+
+.folding-control input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: #646cff;
+}
+
+.controls label {
+  font-weight: bold;
+  color: #e0e0e0;
+}
+
+.controls button {
+  background-color: #333;
+  color: #e0e0e0;
+  border: 1px solid #555;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.controls button:hover {
+  background-color: #444;
+  border-color: #646cff;
+}
+
+.controls button.active {
+  background-color: #646cff;
+  color: white;
+  border-color: #646cff;
+}
+
+.editor-container {
+  border: 1px solid #333;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  background-color: #1e1e1e;
+  font-family: 'Fira Code', 'Consolas', 'Monaco', monospace;
+  font-size: 14px;
+  line-height: 1.5;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+/* Monaco Editor 相关样式 */
+/* 差异样式 */
+.monaco-editor .diff-added {
+  background-color: rgba(63, 185, 80, 0.15) !important;
+}
+
+.monaco-editor .diff-removed {
+  background-color: rgba(248, 81, 73, 0.15) !important;
+}
+
+.monaco-editor .diff-added-glyph {
+  background-color: #3fb950 !important;
+}
+
+.monaco-editor .diff-removed-glyph {
+  background-color: #f85149 !important;
+}
+
+/* 代码差异显示样式 */
+/* 新增行样式 */
+.monaco-editor .diff-line-added {
+  background-color: rgba(76, 175, 80, 0.15) !important;
+  border-left: 3px solid #4caf50 !important;
+}
+
+/* 删除行样式 */
+.monaco-editor .diff-line-removed {
+  background-color: rgba(244, 67, 54, 0.15) !important;
+  border-left: 3px solid #f44336 !important;
+  text-decoration: line-through !important;
+  opacity: 0.7;
+}
+
+/* 修改行样式 */
+.monaco-editor .diff-line-modified {
+  background-color: rgba(255, 193, 7, 0.15) !important;
+  border-left: 3px solid #ffc107 !important;
+}
+
+/* 字形边距指示器样式 */
+.monaco-editor .diff-glyph-added {
+  background-color: #4caf50 !important;
+  position: relative;
+}
+
+.monaco-editor .diff-glyph-added::after {
+  content: '+';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-weight: bold;
+  font-size: 10px;
+}
+
+.monaco-editor .diff-glyph-removed {
+  background-color: #f44336 !important;
+  position: relative;
+}
+
+.monaco-editor .diff-glyph-removed::after {
+  content: '-';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-weight: bold;
+  font-size: 10px;
+}
+
+.monaco-editor .diff-glyph-modified {
+  background-color: #ffc107 !important;
+  position: relative;
+}
+
+.monaco-editor .diff-glyph-modified::after {
+  content: '~';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #333;
+  font-weight: bold;
+  font-size: 10px;
+}
+
+/* 确保行号可见 */
+.monaco-editor .line-numbers .line-numbers-line {
+  padding-right: 8px;
+  min-width: 20px;
+}
+
+/* 调整编辑器布局 */
+.monaco-editor {
+  transition: margin-left 0.3s ease;
+}
+
+/* 优化字体和显示效果 */
+.monaco-editor .view-line {
+  transition: background-color 0.2s ease;
+}
+
+/* 折叠区域的标题样式 */
+.monaco-editor .folded-line-marker {
+  color: #646cff !important;
+  font-weight: bold;
+}
+
+/* 确保折叠区域显示正常 */
+.monaco-editor .folded-region {
+  background-color: rgba(100, 108, 255, 0.1);
+  border: 1px dashed #646cff;
+  padding: 2px 8px;
+  font-style: italic;
+  color: #999;
+}
+
+/* 确保代码可读性 */
+.monaco-editor .view-lines {
+  font-family: 'Fira Code', 'Consolas', 'Monaco', monospace;
+}
+
+/* 为差异视图调整样式 */
+.monaco-editor .line-numbers {
+  background-color: #1e1e1e !important;
+}
+
+/* 确保折叠区域显示正常 */
+.monaco-editor .folded-region {
+  background-color: rgba(100, 108, 255, 0.1);
+  border: 1px dashed #646cff;
+}
+
+/* 确保编辑器主题一致性 */
+.monaco-editor.vs-dark {
+  background-color: #1e1e1e !important;
+}
+
+/* 自定义DOM元素样式 */
+
+/* 主要自定义DOM Widget样式 */
+.custom-dom-widget {
+  background-color: #252526;
+  border: 1px solid #464647;
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  color: #cccccc;
+  min-width: 300px;
+  max-width: 400px;
+  overflow: hidden;
+  z-index: 1000;
+}
+
+.custom-dom-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 15px;
+  background-color: #3c3c3c;
+  border-bottom: 1px solid #464647;
+}
+
+.custom-dom-title {
+  font-weight: bold;
+  color: #646cff;
+  font-size: 14px;
+}
+
+.custom-dom-close {
+  background: none;
+  border: none;
+  color: #cccccc;
+  cursor: pointer;
+  font-size: 18px;
+  padding: 0;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 2px;
+  transition: background-color 0.2s;
+}
+
+.custom-dom-close:hover {
+  background-color: #5a5a5a;
+}
+
+.custom-dom-content {
+  padding: 12px 15px;
+}
+
+.custom-dom-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  font-size: 13px;
+}
+
+.custom-dom-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 3px;
+  font-weight: bold;
+  font-size: 12px;
+}
+
+.custom-dom-item.added .custom-dom-icon {
+  background-color: #4caf50;
+  color: white;
+}
+
+.custom-dom-item.modified .custom-dom-icon {
+  background-color: #ffc107;
+  color: #333;
+}
+
+.custom-dom-item.info .custom-dom-icon {
+  background-color: #646cff;
+  color: white;
+}
+
+/* 悬浮提示样式 */
+.hover-widget {
+  background-color: #2d2d30;
+  border: 1px solid #464647;
+  border-radius: 4px;
+  padding: 8px 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  font-size: 12px;
+  line-height: 1.4;
+  max-width: 350px;
+}
+
+.hover-content {
+  color: #cccccc;
+}
+
+.hover-widget-added {
+  border-left: 3px solid #4caf50;
+}
+
+.hover-widget-modified {
+  border-left: 3px solid #ffc107;
+}
+
+.hover-widget-info {
+  border-left: 3px solid #646cff;
+}
+
+/* 确保自定义DOM元素在编辑器中正确显示 */
+.monaco-editor .contentWidgets .custom-dom-widget,
+.monaco-editor .contentWidgets .hover-widget {
+  margin: 8px 0;
+  opacity: 0.95;
+  transition: opacity 0.2s;
+}
+
+.monaco-editor .contentWidgets .custom-dom-widget:hover,
+.monaco-editor .contentWidgets .hover-widget:hover {
+  opacity: 1;
+}
+
+/* 防止自定义DOM元素被编辑器滚动覆盖 */
+.monaco-editor .contentWidgets {
+  pointer-events: auto;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+  .custom-dom-widget {
+    min-width: 250px;
+    max-width: 90%;
+  }
+  
+  .hover-widget {
+    max-width: 280px;
+  }
+}
+
+.legend {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 20px;
+  padding: 15px;
+  background-color: #1a1a1a;
+  border-radius: 8px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.legend-marker {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  text-align: center;
+  line-height: 20px;
+  font-weight: bold;
+  border-radius: 4px;
+}
+
+.legend-marker.minus {
+  background-color: #f85149;
+  color: white;
+}
+
+.legend-marker.plus {
+  background-color: #3fb950;
+  color: white;
+}
+
+.legend-marker.unchanged {
+  background-color: #6e7681;
+  color: white;
+}
+
+/* 代码显示容器的滚动条样式 */
+.code-display::-webkit-scrollbar {
+  width: 10px;
+}
+
+.code-display::-webkit-scrollbar-track {
+  background: #1e1e1e;
+}
+
+.code-display::-webkit-scrollbar-thumb {
+  background: #424242;
+  border-radius: 5px;
+}
+
+.code-display::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .legend {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .editor-container {
+    height: 60vh;
+  }
+}
